@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribunal Supremo do Império Ripo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #581c87 0%, #7c3aed 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #581c87, #000000);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-dark {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #fbbf24;
+        }
+
+        .section-text {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, #581c87, #7c3aed);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #fbbf24;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #6b7280;
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #fbbf24;
+        }
+
+        .form-textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #991b1b, #dc2626);
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+            border: 2px solid #991b1b;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #dc2626, #991b1b);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .crimes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .crime-category {
+            background: linear-gradient(135deg, #991b1b, #dc2626);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #dc2626;
+        }
+
+        .crime-category h3 {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .crime-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+
+        .crime-checkbox {
+            margin-right: 0.75rem;
+        }
+
+        .crime-name {
+            flex: 1;
+            color: white;
+        }
+
+        .crime-time {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .sentence-card {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid #dc2626;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .sentence-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ef4444;
+            margin-bottom: 1rem;
+        }
+
+        .sentence-punishment {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ef4444;
+            margin: 1rem 0;
+        }
+
+        .decretos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .decreto-card {
+            background: linear-gradient(135deg, #b45309, #d97706);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #fbbf24;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            background: #000000;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-success {
+            background: #064e3b;
+            border: 1px solid #059669;
+            color: #6ee7b7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 0.5rem;
+        }
+
+        .icon-large {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+        }
+
+        .reports-list {
+            margin-top: 2rem;
+        }
+
+        .report-item {
+            background: rgba(88, 28, 135, 0.5);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #7c3aed;
+            margin-bottom: 1rem;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-author {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .report-date {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .report-category {
+            color: #c084fc;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-message {
+            color: #d1d5db;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .crimes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Configure seu webhook aqui -->
+    <script>
+        const WEBHOOK_URL = "https://discord.com/api/webhooks/1413760518727930016/z3ToGnuZsjhpNV4ZsKGDizmqXuiVoDZhXc6qHJototgGfz8E5YqqAR15xKywTkztYrSP";
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="icon-large" style="color: #fbbf24; margin: 0 auto;">👑</div>
+            <h1 class="hero-title">TRIBUNAL SUPREMO</h1>
+            <h2 class="hero-title">DO IMPÉRIO RIPO</h2>
+            <p class="hero-subtitle">A sentença é lei. O Imperador observa.</p>
+            <div class="icon-large" style="color: #dc2626; margin-top: 2rem;">🛡️</div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">SOBRE NÓS</h2>
+            <p class="section-text">
+                O Império Ripo foi erguido sobre os princípios da ordem, da justiça e da soberania absoluta. 
+                Sua missão é garantir que cada súdito cumpra com seu dever, preservando a harmonia e a grandeza imperial.
+            </p>
+        </div>
+    </section>
+
+    <!-- Nossa Missão -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">NOSSA MISSÃO</h2>
+            <p class="section-text">
+                O objetivo supremo do Império Ripo é levar paz, disciplina e integridade a todos os servidores do Discord, 
+                estabelecendo a justiça como fundamento inegociável.
+            </p>
+        </div>
+    </section>
+
+    <!-- Relatório Oficial -->
+    <section class="section section-dark">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="icon-large" style="color: #fbbf24; margin: 0 auto;">📜</div>
+                <h2 class="section-title">RELATÓRIO OFICIAL</h2>
+            </div>
+            
+            <div id="confirmationAlert" class="alert alert-success hidden">
+                <span>✅</span>
+                <span>Relatório entregue ao Conselho Imperial.</span>
+            </div>
+
+            <div class="form-container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label">Nome do Súdito</label>
+                        <input type="text" id="autorInput" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Categoria do Relatório</label>
+                        <select id="categoriaInput" class="form-input" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="Sugestão">Sugestão</option>
+                            <option value="Reclamação">Reclamação</option>
+                            <option value="Violação de Decreto">Violação de Decreto</option>
+                            <option value="Pedido de Julgamento">Pedido de Julgamento</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Texto Detalhado do Relatório</label>
+                    <textarea id="mensagemInput" class="form-input form-textarea" required></textarea>
+                </div>
+                <button id="submitBtn" class="btn-primary">ENVIAR AO IMPÉRIO</button>
+            </div>
+
+            <div id="reportsSection" class="reports-list" style="display: none;">
+                <h3 style="color: #fbbf24; font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">ÚLTIMOS RELATÓRIOS</h3>
+                <div id="reportsList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tribunal de Julgamento -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="icon-large" style="color: #dc2626; margin: 0 auto;">⚖️</div>
+                <h2 class="section-title" style="color: #dc2626;">TRIBUNAL DE JULGAMENTO</h2>
+            </div>
+
+            <div class="crimes-grid">
+                <div class="crime-category">
+                    <h3>Crimes Leves</h3>
+                    <div class="crime-item" onclick="toggleCrime('leve-desrespeito', 'Desrespeito Menor', 5)">
+                        <input type="checkbox" class="crime-checkbox" id="leve-desrespeito">
+                        <span class="crime-name">Desrespeito Menor</span>
+                        <span class="crime-time">5min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('leve-linguagem', 'Linguagem Imprópria', 10)">
+                        <input type="checkbox" class="crime-checkbox" id="leve-linguagem">
+                        <span class="crime-name">Linguagem Imprópria</span>
+                        <span class="crime-time">10min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('leve-spam', 'Spam Leve', 15)">
+                        <input type="checkbox" class="crime-checkbox" id="leve-spam">
+                        <span class="crime-name">Spam Leve</span>
+                        <span class="crime-time">15min</span>
+                    </div>
+                </div>
+
+                <div class="crime-category">
+                    <h3>Crimes Moderados</h3>
+                    <div class="crime-item" onclick="toggleCrime('mod-desobediencia', 'Desobediência Civil', 30)">
+                        <input type="checkbox" class="crime-checkbox" id="mod-desobediencia">
+                        <span class="crime-name">Desobediência Civil</span>
+                        <span class="crime-time">30min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('mod-perturbacao', 'Perturbação da Ordem', 45)">
+                        <input type="checkbox" class="crime-checkbox" id="mod-perturbacao">
+                        <span class="crime-name">Perturbação da Ordem</span>
+                        <span class="crime-time">45min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('mod-desacato', 'Desacato à Autoridade', 60)">
+                        <input type="checkbox" class="crime-checkbox" id="mod-desacato">
+                        <span class="crime-name">Desacato à Autoridade</span>
+                        <span class="crime-time">60min</span>
+                    </div>
+                </div>
+
+                <div class="crime-category">
+                    <h3>Crimes Graves</h3>
+                    <div class="crime-item" onclick="toggleCrime('grave-traicao', 'Traição ao Império', 120)">
+                        <input type="checkbox" class="crime-checkbox" id="grave-traicao">
+                        <span class="crime-name">Traição ao Império</span>
+                        <span class="crime-time">120min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('grave-conspiracao', 'Conspiração', 180)">
+                        <input type="checkbox" class="crime-checkbox" id="grave-conspiracao">
+                        <span class="crime-name">Conspiração</span>
+                        <span class="crime-time">180min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('grave-alta-traicao', 'Alta Traição', 300)">
+                        <input type="checkbox" class="crime-checkbox" id="grave-alta-traicao">
+                        <span class="crime-name">Alta Traição</span>
+                        <span class="crime-time">300min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sentenceCard" class="sentence-card" style="display: none;">
+                <div style="color: #ef4444; font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                <h3 class="sentence-title">SENTENÇA IMPERIAL</h3>
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: #d1d5db; margin-bottom: 0.5rem;">Crimes Selecionados:</p>
+                    <div id="selectedCrimes" style="color: #fbbf24;"></div>
+                </div>
+                <div id="totalPunishment" class="sentence-punishment">PUNIÇÃO: 0 MINUTOS</div>
+                <button onclick="clearSentence()" style="padding: 0.75rem 2rem; background: linear-gradient(45deg, #4b5563, #6b7280); color: white; font-weight: bold; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.3s ease;">
+                    LIMPAR SENTENÇA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decretos do Imperador -->
+    <section class="section section-dark">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="icon-large" style="color: #fbbf24; margin: 0 auto;">👑</div>
+                <h2 class="section-title">DECRETOS DO IMPERADOR</h2>
+            </div>
+            
+            <div class="decretos-grid">
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p>Decreto I: É dever de todo súdito respeitar os símbolos imperiais.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p>Decreto II: Nenhum súdito pode se ausentar das cerimônias sem permissão do Conselho.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p>Decreto III: Toda palavra contra o Imperador será julgada como traição.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div style="color: #dc2626; font-size: 3rem; margin-bottom: 1rem;">👑</div>
+            <h3 class="footer-title">VIVA AO IMPÉRIO</h3>
+        </div>
+    </footer>
+
+    <script>
+        let selectedCrimes = [];
+        let totalPunishment = 0;
+        let lastReports = [];
+
+        // Função para enviar relatório
+        async function submitReport() {
+            const autor = document.getElementById('autorInput').value;
+            const categoria = document.getElementById('categoriaInput').value;
+            const mensagem = document.getElementById('mensagemInput').value;
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!autor || !categoria || !mensagem) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+
+            submitBtn.textContent = 'ENVIANDO...';
+            submitBtn.disabled = true;
+
+            const report = {
+                autor,
+                categoria,
+                mensagem,
+                data: new Date().toLocaleString('pt-BR')
+            };
+
+            try {
+                // Enviar para webhook do Discord
+                await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        embeds: [{
+                            title: `📜 NOVO RELATÓRIO IMPERIAL`,
+                            color: 0x7c3aed,
+                            fields: [
+                                { name: "👤 Súdito", value: report.autor, inline: true },
+                                { name: "📋 Categoria", value: report.categoria, inline: true },
+                                { name: "📅 Data", value: report.data, inline: true },
+                                { name: "📝 Relatório", value: report.mensagem }
+                            ],
+                            footer: { text: "Tribunal Supremo do Império Ripo" }
+                        }]
+                    })
+                });
+
+                // Adicionar aos relatórios locais
+                lastReports.unshift(report);
+                if (lastReports.length > 5) lastReports.pop();
+                
+                updateReportsList();
+                showConfirmation();
+                clearForm();
+
+            } catch (error) {
+                console.error('Erro ao enviar relatório:', error);
+                alert('Erro ao enviar relatório. Verifique a configuração do webhook.');
+            }
+
+            submitBtn.textContent = 'ENVIAR AO IMPÉRIO';
+            submitBtn.disabled = false;
+        }
+
+        function showConfirmation() {
+            const alert = document.getElementById('confirmationAlert');
+            alert.classList.remove('hidden');
+            setTimeout(() => {
+                alert.classList.add('hidden');
+            }, 5000);
+        }
+
+        function clearForm() {
+            document.getElementById('autorInput').value = '';
+            document.getElementById('categoriaInput').value = '';
+            document.getElementById('mensagemInput').value = '';
+        }
+
+        function updateReportsList() {
+            const reportsSection = document.getElementById('reportsSection');
+            const reportsList = document.getElementById('reportsList');
+            
+            if (lastReports.length > 0) {
+                reportsSection.style.display = 'block';
+                reportsList.innerHTML = lastReports.map(report => `
+                    <div class="report-item">
+                        <div class="report-header">
+                            <span class="report-author">${report.autor}</span>
+                            <span class="report-date">${report.data}</span>
+                        </div>
+                        <div class="report-category">${report.categoria}</div>
+                        <div class="report-message">${report.mensagem}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCrime(id, nome, minutos) {
+            const checkbox = document.getElementById(id);
+            const isSelected = selectedCrimes.find(c => c.id === id);
+            
+            if (isSelected) {
+                selectedCrimes = selectedCrimes.filter(c => c.id !== id);
+                totalPunishment -= minutos;
+                checkbox.checked = false;
+            } else {
+                selectedCrimes.push({ id, nome, minutos });
+                totalPunishment += minutos;
+                checkbox.checked = true;
+            }
+            
+            updateSentence();
+        }
+
+        function updateSentence() {
+            const sentenceCard = document.getElementById('sentenceCard');
+            const selectedCrimesDiv = document.getElementById('selectedCrimes');
+            const totalPunishmentDiv = document.getElementById('totalPunishment');
+            
+            if (selectedCrimes.length > 0) {
+                sentenceCard.style.display = 'block';
+                selectedCrimesDiv.textContent = selectedCrimes.map(c => c.nome).join(', ');
+                totalPunishmentDiv.textContent = `PUNIÇÃO: ${totalPunishment} MINUTOS`;
+            } else {
+                sentenceCard.style.display = 'none';
+            }
+        }
+
+        function clearSentence() {
+            selectedCrimes = [];
+            totalPunishment = 0;
+            
+            // Desmarcar todos os checkboxes
+            document.querySelectorAll('.crime-checkbox').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            updateSentence();
+        }
+
+        // Event listener para o botão de envio
+        document.getElementById('submitBtn').addEventListener('click', submitReport);
+
+        // Permitir envio com Enter no textarea
+        document.getElementById('mensagemInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                submitReport();
+            }
+        });
+    </script>
+</body>
+</html>
